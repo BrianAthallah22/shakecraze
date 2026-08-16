@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShakeCraze</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Playful Themes Using CSS Variables */
+        :root {
+            /* LIGHT MODE */
+            --bg-body: linear-gradient(180deg, #FFF0F5 0%, #E6F7FF 100%);
+            --bg-header: rgba(255, 255, 255, 0.85);
+            --bg-card-white: #FFFFFF;
+            --text-main: #1A0B36;
+            --text-muted: #5C4E8C;
+            --border-color: #FFD1DC;
+            --bg-summary: linear-gradient(135deg, #FFFBF0 0%, #FFF3F8 100%);
+            --input-border: #E6F7FF;
+            --input-bg: #FAFCFD;
+            
+            /* Universal Colors */
+            --primary-gradient: linear-gradient(135deg, #FF3F80 0%, #FF85A2 100%);
+            --secondary-gradient: linear-gradient(135deg, #00D2FC 0%, #0066FF 100%);
+            --accent-yellow: #FFDE00;
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --theme-transition: background 0.5s ease-in-out, color 0.5s ease-in-out, border-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+
+        [data-theme="dark"] {
+            /* DARK MODE */
+            --bg-body: linear-gradient(180deg, #0F0826 0%, #1A0B36 100%);
+            --bg-header: rgba(15, 8, 38, 0.9);
+            --bg-card-white: #25164E;
+            --text-main: #FFFFFF;
+            --text-muted: #D1C4E9;
+            --border-color: #4A328C;
+            --bg-summary: linear-gradient(135deg, #2D1B5E 0%, #361A4F 100%);
+            --input-border: #4A328C;
+            --input-bg: #1A0B36;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: var(--bg-body); color: var(--text-main); line-height: 1.6; padding-bottom: 80px; transition: var(--theme-transition); }
+        h1, h2, h3, p, span { transition: var(--theme-transition); }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; color: var(--text-main); }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navigation Header */
+        header { background: var(--bg-header); backdrop-filter: blur(15px); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); margin-bottom: 40px; border-bottom: 2px solid var(--border-color); }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        
+        .brand-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 45px; width: auto; object-fit: contain; border-radius: 8px; border: 2px solid #FF3F80; }
+        .logo-text { font-size: 24px; font-weight: 700; background: linear-gradient(45deg, #FF3F80, #0066FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Fredoka', sans-serif; }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .btn-back { text-decoration: none; color: var(--text-muted); font-weight: 700; font-size: 15px; transition: var(--transition); }
+        .btn-back:hover { color: #FF3F80; transform: translateX(-3px); }
+
+        /* Theme Toggle Button & Animation */
+        .theme-toggle { background: var(--bg-card-white); border: 2px solid var(--border-color); color: var(--text-main); font-size: 20px; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s, color 0.5s, border-color 0.5s; }
+        .theme-toggle:hover { transform: scale(1.1); background: var(--accent-yellow); color: #1A0B36; }
+        .theme-toggle.spin-active { transform: scale(1.1) rotate(360deg); }
+
+        /* Checkout Container Box */
+        .checkout-box { background: var(--bg-card-white); padding: 35px 30px; border-radius: 35px; max-width: 650px; margin: 0 auto; box-shadow: 0 15px 40px rgba(0,0,0,0.1); border: 3px solid var(--border-color); transition: var(--theme-transition); }
+        .section-title { text-align: center; font-size: 36px; margin-bottom: 30px; font-weight: 700; }
+        
+        /* Receipt Table Styling */
+        .order-summary { margin-bottom: 25px; background: var(--bg-summary); padding: 25px; border-radius: 24px; border: 3px dashed #FF85A2; }
+        .summary-item { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 16px; font-weight: 600; color: var(--text-main); }
+
+        .total-price-box { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; padding-top: 15px; border-top: 3px solid var(--border-color); font-family: 'Fredoka', sans-serif; }
+        .price-row { display: flex; justify-content: space-between; font-size: 16px; color: var(--text-muted); }
+        .price-row.grand-total { font-size: 26px; font-weight: 700; color: #FF3F80; margin-top: 5px; }
+        [data-theme="dark"] .price-row.grand-total { color: #FF6699; }
+
+        /* Form Inputs */
+        .form-group { margin-bottom: 22px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 15px; color: var(--text-main); }
+        .form-group select, .form-group input, .form-group textarea { width: 100%; padding: 15px; border: 2px solid var(--input-border); border-radius: 16px; font-family: 'Poppins', sans-serif; outline: none; background-color: var(--input-bg); font-size: 15px; color: var(--text-main); transition: var(--transition); font-weight: 500; }
+        .form-group textarea { resize: none; height: 80px; }
+        .form-group select:focus, .form-group input:focus, .form-group textarea:focus { border-color: #FF3F80; box-shadow: 0 4px 15px rgba(255, 63, 128, 0.15); }
+
+        .btn { display: inline-block; background: linear-gradient(45deg, #FF3F80 0%, #FF85A2 50%, #0066FF 100%); color: #FFFFFF; padding: 16px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; font-size: 18px; text-align: center; width: 100%; margin-top: 10px; transition: var(--transition); box-shadow: 0 6px 20px rgba(255, 63, 128, 0.3); }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 102, 255, 0.35); }
+
+        /* Output QR Code Box */
+        #qr-result-box { display: none; margin-top: 35px; padding: 30px 25px; border: 4px dashed #0066FF; border-radius: 30px; background-color: var(--input-bg); text-align: center; animation: popUp 0.4s ease; }
+        #qr-image { border: 10px solid #FFFFFF; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); max-width: 230px; height: auto; border-radius: 16px; margin: 20px 0; }
+        @keyframes popUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+    
+    <script>
+        const preTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", preTheme);
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="brand-container">
+                    <img src="logoami-removebg-preview.png" alt="Logo SMK AMI Deltamas" class="logo-img">
+                    <span class="logo-text">🥤 ShakeCraze</span>
+                </a>
+                <div class="nav-right">
+                    <a href="menu.html" class="btn-back">⬅ Kembali Belanja</a>
+                    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">Detail Pesanan Berwarna Kamu</h2>
+        <div class="checkout-box">
+            
+            <div class="order-summary" id="order-summary"></div>
+
+            <div class="total-price-box">
+                <div class="price-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal-price">Rp 0</span>
+                </div>
+                <div class="price-row grand-total">
+                    <span>Total Bayar:</span>
+                    <span id="grand-total">Rp 0</span>
+                </div>
+            </div>
+            
+            <br><hr style="border: 0; border-top: 3px dashed var(--border-color);"><br>
+            
+            <div class="form-group">
+                <label for="buyer-name">Nama Pemesan Keren:</label>
+                <input type="text" id="buyer-name" placeholder="Tulis nama lengkap kamu di sini..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="order-notes">Catatan Khusus Rasa (Opsional):</label>
+                <textarea id="order-notes" placeholder="Contoh: Strawberry Bliss es sedikit, Matcha jangan terlalu manis yaaa..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-method">Pilih Metode Pembayaran:</label>
+                <select id="payment-method">
+                    <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
+                    <option value="E-Wallet (Dana/GoPay)">E-Wallet (Dana/GoPay)</option>
+                    <option value="Bayar di Tempat (COD)">Bayar di Tempat (COD)</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn" onclick="buatPesananQR()">🚀 Kunci Pesanan & Ambil QR Code</button>
+
+            <div id="qr-result-box">
+                <h3 style="margin-bottom: 5px; color: #0066FF; font-size: 26px;">🎉 Boom! Pesanan Berhasil!</h3>
+                <p style="font-size: 14px; margin-bottom: 15px; color: var(--text-muted); font-weight: 500;">Tunjukkan QR Code keren ini langsung ke kasir untuk proses scan kilat</p>
+                
+                <div style="display: flex; justify-content: center;">
+                    <img id="qr-image" src="" alt="QR Code Pesanan">
+                </div>
+                
+                <p id="qr-info-pembeli" style="font-weight: 700; font-size: 18px; color: #FF3F80; margin-top: 10px;"></p>
+                
+                <button type="button" class="btn" onclick="unduhQR()" style="margin-top: 20px; background: var(--secondary-gradient); box-shadow: 0 6px 20px rgba(0, 210, 252, 0.3);">📥 Unduh QR Code</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let menuData = {};
+        let subtotal = 0;
+        let grandTotal = 0;
+
+        function applyTheme() {
+            const currentTheme = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", currentTheme);
+            document.getElementById("themeBtn").innerText = currentTheme === "dark" ? "🌙" : "☀️";
+        }
+
+        function toggleTheme() {
+            const themeBtn = document.getElementById("themeBtn");
+            themeBtn.classList.add("spin-active");
+            
+            let theme = document.documentElement.getAttribute("data-theme");
+            let newTheme = theme === "dark" ? "light" : "dark";
+            localStorage.setItem("theme", newTheme);
+            applyTheme();
+
+            setTimeout(() => {
+                themeBtn.classList.remove("spin-active");
+            }, 400);
+        }
+
+        window.onload = function() {
+            applyTheme();
+            const savedCart = localStorage.getItem("cartData");
+            
+            if (!savedCart) {
+                alert("Keranjang belanja kosong!");
+                window.location.href = "menu.html";
+                return;
+            }
+
+            menuData = JSON.parse(savedCart);
+            const summaryContainer = document.getElementById("order-summary");
+            summaryContainer.innerHTML = ""; 
+            subtotal = 0;
+            let totalItems = 0;
+
+            for (let key in menuData) {
+                const item = menuData[key];
+                if (item.qty > 0) {
+                    const itemTotal = item.price * item.qty;
+                    subtotal += itemTotal;
+                    totalItems += item.qty;
+
+                    summaryContainer.innerHTML += `
+                        <div class="summary-item">
+                            <span>✨ ${item.qty}x ${item.name}</span>
+                            <span style="font-weight:700;">Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                }
+            }
+
+            if (totalItems === 0) {
+                alert("Kamu belum memilih menu apa pun!");
+                window.location.href = "menu.html";
+                return;
+            }
+
+            hitungTotal();
+        };
+
+        function hitungTotal() {
+            grandTotal = subtotal;
+            document.getElementById("subtotal-price").innerText = "Rp " + subtotal.toLocaleString('id-ID');
+            document.getElementById("grand-total").innerText = "Rp " + grandTotal.toLocaleString('id-ID');
+        }
+
+        function buatPesananQR() {
+            const namaPembeli = document.getElementById("buyer-name").value.trim();
+            const catatan = document.getElementById("order-notes").value.trim();
+            const metodeBayar = document.getElementById("payment-method").value;
+            
+            if (namaPembeli === "") {
+                alert("Harap isi Nama Pemesan!");
+                return;
+            }
+
+            let teksQR = `*NOTA RESMI SHAKECRAZE*\n`;
+            teksQR += `Nama Pembeli: ${namaPembeli}\n`;
+            teksQR += `Metode Bayar: ${metodeBayar}\n`;
+            if(catatan !== "") teksQR += `Catatan Khusus: ${catatan}\n`;
+            teksQR += `-------------------------\n`;
+            teksQR += `Daftar Pesanan:\n`;
+
+            for (let key in menuData) {
+                const item = menuData[key];
+                if (item.qty > 0) {
+                    teksQR += `- ${item.qty}x ${item.name} (Rp ${(item.price * item.qty).toLocaleString('id-ID')})\n`;
+                }
+            }
+            teksQR += `-------------------------\n`;
+            teksQR += `TOTAL AKHIR: Rp ${grandTotal.toLocaleString('id-ID')}`;
+
+            const qrImg = document.getElementById("qr-image");
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(teksQR)}`;
+
+            document.getElementById("qr-info-pembeli").innerText = `⭐ ${namaPembeli} - Total Akhir: Rp ${grandTotal.toLocaleString('id-ID')}`;
+            document.getElementById("qr-result-box").style.display = "block";
+            document.getElementById("qr-result-box").scrollIntoView({ behavior: 'smooth' });
+
+            // Bersihkan keranjang belanja setelah QR digenerate demi keamanan data baru
+            localStorage.removeItem("cartData");
+        }
+
+        // 🌟 FUNGSI UNDUH QR CODE SECARA OTOMATIS
+        async function unduhQR() {
+            const qrImg = document.getElementById("qr-image");
+            const namaPembeli = document.getElementById("buyer-name").value.trim() || "Pelanggan";
+            
+            if (!qrImg.src) {
+                alert("QR Code belum dibuat! Silakan kunci pesanan terlebih dahulu.");
+                return;
+            }
+
+            try {
+                // Fetch url gambar QR lalu ubah menjadi data Blob objek
+                const response = await fetch(qrImg.src);
+                const blob = await response.blob();
+                
+                // Membuat tautan unduh virtual di memori browser
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                
+                // Nama file saat diunduh otomatis
+                link.download = `QR_ShakeCraze_${namaPembeli.replace(/\s+/g, '_')}.png`;
+                
+                // Memicu klik tautan download
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                // Membersihkan memori browser kembali
+                URL.revokeObjectURL(link.href);
+            } catch (error) {
+                console.error("Gagal mengunduh QR Code:", error);
+                alert("Unduhan otomatis diblokir sistem browser. Kamu tetap bisa mengunduhnya secara manual dengan cara klik kanan gambar QR (atau tahan lama jika di HP) lalu klik 'Simpan/Download Gambar'.");
+            }
+        }
+    </script>
+</body>
+</html>

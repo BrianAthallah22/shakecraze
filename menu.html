@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - ShakeCraze</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Playful Themes Using CSS Variables */
+        :root {
+            /* LIGHT MODE */
+            --bg-body: linear-gradient(180deg, #FFF0F5 0%, #E6F7FF 100%);
+            --bg-header: rgba(255, 255, 255, 0.85);
+            --bg-card-white: #FFFFFF;
+            --text-main: #1A0B36;       /* Kontras Tinggi */
+            --text-muted: #5C4E8C;
+            --border-color: #FFD1DC;
+            --bg-qty: #FFF0F5;
+            
+            /* Universal Colors */
+            --primary-gradient: linear-gradient(135deg, #FF3F80 0%, #FF85A2 100%);
+            --secondary-gradient: linear-gradient(135deg, #00D2FC 0%, #0066FF 100%);
+            --accent-yellow: #FFDE00;
+            --card-shadow: 0 15px 30px rgba(35, 10, 95, 0.06);
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* ANIMASI DASAR: Transisi warna saat switch theme */
+            --theme-transition: background 0.5s ease-in-out, color 0.5s ease-in-out, border-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+
+        [data-theme="dark"] {
+            /* DARK MODE */
+            --bg-body: linear-gradient(180deg, #0F0826 0%, #1A0B36 100%);
+            --bg-header: rgba(15, 8, 38, 0.9);
+            --bg-card-white: #25164E;
+            --text-main: #FFFFFF;       /* Terbaca Sangat Jelas */
+            --text-muted: #D1C4E9;
+            --border-color: #4A328C;
+            --bg-qty: #321F69;
+            --card-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg-body); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            padding-bottom: 140px; 
+            transition: var(--theme-transition); 
+        }
+        h1, h2, h3, p, span { transition: var(--theme-transition); }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        header { 
+            background: var(--bg-header); 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            border-bottom: 2px solid var(--border-color); 
+            transition: var(--theme-transition); 
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        
+        .brand-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 45px; width: auto; object-fit: contain; border-radius: 8px; border: 2px solid #FF3F80; }
+        .logo-text { font-size: 24px; font-weight: 700; background: linear-gradient(45deg, #FF3F80, #0066FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Fredoka', sans-serif; }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-links { list-style: none; display: flex; gap: 15px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; padding: 8px 16px; border-radius: 20px; transition: var(--transition); }
+        .nav-links a:hover { background: var(--primary-gradient); color: white; }
+        .nav-links a.active { background: var(--primary-gradient); color: white; }
+
+        /* Theme Toggle Button & Animation */
+        .theme-toggle { 
+            background: var(--bg-card-white); 
+            border: 2px solid var(--border-color); 
+            color: var(--text-main); 
+            font-size: 20px; 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s, color 0.5s, border-color 0.5s; 
+        }
+        .theme-toggle:hover { transform: scale(1.1); background: var(--accent-yellow); color: #1A0B36; }
+        
+        /* EFEK BERPUTAR SAAT KLIK (SPIN) */
+        .theme-toggle.spin-active {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        /* Menu Section */
+        .menu-section { padding: 60px 0; }
+        .section-title { text-align: center; font-size: 45px; margin-bottom: 10px; font-weight: 700; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 50px; font-size: 18px; font-weight: 500; }
+        
+        /* Grid Layout */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 35px; }
+        
+        /* Neon Bright Card Design */
+        .menu-card { 
+            background-color: var(--bg-card-white); 
+            border-radius: 30px; 
+            padding: 30px 25px; 
+            text-align: center; 
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s, border-color 0.3s, background-color 0.5s; 
+            border: 3px solid transparent; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: var(--card-shadow); 
+        }
+        .menu-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(255, 63, 128, 0.15); border-color: #FF85A2; }
+        
+        /* Bright Ribbon Badge */
+        .menu-card::before { content: '🔥 POPULER'; position: absolute; top: 15px; right: -35px; background: linear-gradient(45deg, #FF3F80, #FFDE00); color: #1A0B36; font-size: 11px; font-weight: bold; padding: 6px 35px; transform: rotate(45deg); display: none; }
+        .menu-card.featured::before { display: block; }
+
+        /* Icons Container */
+        .shake-icon { width: 100px; height: 100px; margin: 0 auto 20px auto; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 55px; transition: var(--transition); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .menu-card:hover .shake-icon { transform: scale(1.15) rotate(8deg); }
+        
+        /* Vibrant Flavors Background */
+        .bg-strawberry { background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%); }
+        .bg-chocolate { background: linear-gradient(135deg, #795548 0%, #A17C58 100%); }
+        .bg-vanilla { background: linear-gradient(135deg, #FFF9E6 0%, #FFDEA4 100%); }
+        .bg-matcha { background: linear-gradient(135deg, #A8E6CF 0%, #C3ECBE 100%); }
+        .bg-oreo { background: linear-gradient(135deg, #30336B 0%, #5E62A0 100%); }
+        .bg-taro { background: linear-gradient(135deg, #A29BFE 0%, #7F75D4 100%); }
+
+        .menu-card h3 { font-size: 24px; margin-bottom: 8px; font-weight: 700; color: var(--text-main); }
+        .menu-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 15px; font-weight: 500; }
+        .price { font-weight: 700; color: #FF3F80; font-size: 24px; margin: 10px 0 15px 0; font-family: 'Fredoka', sans-serif; transition: var(--theme-transition); }
+        [data-theme="dark"] .price { color: #FF6699; }
+
+        /* Plus Minus Box */
+        .quantity-control { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 15px; 
+            background: var(--bg-qty); 
+            padding: 8px; 
+            border-radius: 30px; 
+            width: fit-content; 
+            margin: 0 auto; 
+            border: 2px solid var(--border-color); 
+            transition: var(--theme-transition); 
+        }
+        .quantity-control button { background: var(--secondary-gradient); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; font-weight: bold; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
+        .quantity-control button:hover { background: var(--primary-gradient); transform: scale(1.1); }
+        .quantity-control span { font-size: 20px; font-weight: 700; min-width: 25px; color: var(--text-main); }
+
+        /* Mega Colorful Floating Cart */
+        .floating-cart { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 600px; background: linear-gradient(90deg, #2B1B54 0%, #4A328C 100%); padding: 18px 30px; border-radius: 35px; display: none; z-index: 99; border: 3px solid var(--accent-yellow); animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popUp { from { bottom: -70px; opacity: 0; } to { bottom: 25px; opacity: 1; } }
+        .cart-container { display: flex; justify-content: space-between; align-items: center; }
+        .cart-info h4 { font-size: 13px; color: #FF85A2; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+        .cart-info h3 { font-size: 28px; color: var(--accent-yellow); font-weight: 700; font-family: 'Fredoka', sans-serif; }
+        
+        .btn { display: inline-block; background: linear-gradient(45deg, #FF3F80 0%, #FFDE00 100%); color: #1A0B36; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; transition: var(--transition); font-size: 16px; }
+        .btn:hover { transform: scale(1.05); filter: brightness(1.1); box-shadow: 0 8px 25px rgba(255,63,128,0.4); }
+    </style>
+    
+    <script>
+        const preTheme = localStorage.getItem("theme") || "light";
+        document.documentElement.setAttribute("data-theme", preTheme);
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="brand-container">
+                    <img src="logoami-removebg-preview.png" alt="Logo SMK AMI Deltamas" class="logo-img">
+                    <span class="logo-text">🥤 ShakeCraze</span>
+                </a>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html" class="active">Menu</a></li>
+                    </ul>
+                    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="menu-section">
+        <div class="container">
+            <h2 class="section-title">🎨 Ledakan Rasa ShakeCraze</h2>
+            <p class="section-subtitle">Racikan penuh warna & kenikmatan melimpah yang siap bikin kamu ketagihan!</p>
+            
+            <div class="menu-grid">
+                <div class="menu-card featured">
+                    <div>
+                        <div class="shake-icon bg-strawberry">🍓</div>
+                        <h3>Strawberry Bliss</h3>
+                        <p>Kombinasi buah strawberry ranum segar dan banjir susu creamy.</p>
+                    </div>
+                    <div>
+                        <div class="price">Rp 15.000</div>
+                        <div class="quantity-control">
+                            <button onclick="changeQty('strawberry', -1)">-</button>
+                            <span id="qty-strawberry">0</span>
+                            <button onclick="changeQty('strawberry', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card featured">
+                    <div>
+                        <div class="shake-icon bg-chocolate">🍫</div>
+                        <h3>Choco Loco</h3>
+                        <p>Lumeran cokelat Belgia murni, super pekat khusus pemuja cokelat.</p>
+                    </div>
+                    <div>
+                        <div class="price">Rp 18.000</div>
+                        <div class="quantity-control">
+                            <button onclick="changeQty('chocolate', -1)">-</button>
+                            <span id="qty-chocolate">0</span>
+                            <button onclick="changeQty('chocolate', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <div class="shake-icon bg-vanilla">🍦</div>
+                        <h3>Vanilla Dream</h3>
+                        <p>Klasik Premium Vanilla dengan wangi semerbak nan lembut di lidah.</p>
+                    </div>
+                    <div>
+                        <div class="price">Rp 15.000</div>
+                        <div class="quantity-control">
+                            <button onclick="changeQty('vanilla', -1)">-</button>
+                            <span id="qty-vanilla">0</span>
+                            <button onclick="changeQty('vanilla', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <div class="shake-icon bg-matcha">🍵</div>
+                        <h3>Matcha Zen</h3>
+                        <p>Teh hijau murni dari jepang (Uji Matcha), seimbang, gurih, dan legit.</p>
+                    </div>
+                    <div>
+                        <div class="price">Rp 20.000</div>
+                        <div class="quantity-control">
+                            <button onclick="changeQty('matcha', -1)">-</button>
+                            <span id="qty-matcha">0</span>
+                            <button onclick="changeQty('matcha', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card featured">
+                    <div>
+                        <div class="shake-icon bg-oreo">🍪</div>
+                        <h3>Oreo Overload</h3>
+                        <p>Remahan biskuit hitam krim vanilla Oreo melimpah ruah bertekstur crunchy.</p>
+                    </div>
+                    <div>
+                        <div class="price">Rp 18.000</div>
+                        <div class="quantity-control">
+                            <button onclick="changeQty('oreo', -1)">-</button>
+                            <span id="qty-oreo">0</span>
+                            <button onclick="changeQty('oreo', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div>
+                        <div class="shake-icon bg-taro">🍠</div>
+                        <h3>Taro Velvet</h3>
+                        <p>Sari taro unyu premium yang gurih nutty manisnya super pas.</p>
+                    </div>
+                    <div>
+                        <div class="price">Rp 17.000</div>
+                        <div class="quantity-control">
+                            <button onclick="changeQty('taro', -1)">-</button>
+                            <span id="qty-taro">0</span>
+                            <button onclick="changeQty('taro', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="floating-cart" id="floating-cart">
+        <div class="cart-container">
+            <div class="cart-info">
+                <h4>Total Belanjaan Kamu:</h4>
+                <h3 id="cart-total">Rp 0</h3>
+            </div>
+            <button class="btn" onclick="goToCheckout()">Bungkus & Bayar ➔</button>
+        </div>
+    </div>
+
+    <script>
+        let menuData = {
+            strawberry: { name: "Strawberry Bliss", price: 15000, qty: 0 },
+            chocolate: { name: "Choco Loco", price: 18000, qty: 0 },
+            vanilla: { name: "Vanilla Dream", price: 15000, qty: 0 },
+            matcha: { name: "Matcha Zen", price: 20000, qty: 0 },
+            oreo: { name: "Oreo Overload", price: 18000, qty: 0 },
+            taro: { name: "Taro Velvet", price: 17000, qty: 0 }
+        };
+
+        function changeQty(flavor, change) {
+            menuData[flavor].qty += change;
+            if (menuData[flavor].qty < 0) menuData[flavor].qty = 0;
+            
+            document.getElementById(`qty-${flavor}`).innerText = menuData[flavor].qty;
+            updateFloatingCart();
+        }
+
+        function updateFloatingCart() {
+            let total = 0;
+            let hasItems = false;
+
+            for (let key in menuData) {
+                if (menuData[key].qty > 0) {
+                    total += menuData[key].price * menuData[key].qty;
+                    hasItems = true;
+                }
+            }
+
+            document.getElementById("cart-total").innerText = "Rp " + total.toLocaleString('id-ID');
+            document.getElementById("floating-cart").style.display = hasItems ? "block" : "none";
+        }
+
+        function goToCheckout() {
+            localStorage.setItem("cartData", JSON.stringify(menuData));
+            window.location.href = "checkout.html";
+        }
+
+        // Sinkronisasi Tema Otomatis lintas halaman
+        function applyTheme() {
+            const currentTheme = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", currentTheme);
+            document.getElementById("themeBtn").innerText = currentTheme === "dark" ? "🌙" : "☀️";
+        }
+
+        function toggleTheme() {
+            const themeBtn = document.getElementById("themeBtn");
+            
+            // 1. Tambahkan class animasi berputar pada tombol
+            themeBtn.classList.add("spin-active");
+            
+            let theme = document.documentElement.getAttribute("data-theme");
+            let newTheme = theme === "dark" ? "light" : "dark";
+            localStorage.setItem("theme", newTheme);
+            
+            // 2. Langsung eksekusi tema agar perpindahan mulus sinkron dengan tombol berputar
+            applyTheme();
+
+            // 3. Hapus class setelah animasi selesai (400ms) agar bisa dipicu kembali nanti
+            setTimeout(() => {
+                themeBtn.classList.remove("spin-active");
+            }, 400);
+        }
+
+        window.onload = function() {
+            localStorage.removeItem("cartData");
+            // Kembalikan tampilan angka qty ke 0 setelah reset data
+            for (let key in menuData) {
+                let el = document.getElementById(`qty-${key}`);
+                if(el) el.innerText = "0";
+            }
+            applyTheme();
+        };
+    </script>
+</body>
+</html>

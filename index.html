@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - ShakeCraze</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Playful Themes Using CSS Variables */
+        :root {
+            /* LIGHT MODE */
+            --bg-body: linear-gradient(180deg, #FFF0F5 0%, #E6F7FF 100%);
+            --bg-header: rgba(255, 255, 255, 0.85);
+            --bg-card-white: #FFFFFF;
+            --text-main: #1A0B36;
+            --text-muted: #5C4E8C;
+            --border-color: #FFD1DC;
+            
+            /* Universal Colors */
+            --primary-gradient: linear-gradient(135deg, #FF3F80 0%, #FF85A2 100%);
+            --secondary-gradient: linear-gradient(135deg, #00D2FC 0%, #0066FF 100%);
+            --accent-yellow: #FFDE00;
+            --card-shadow: 0 15px 30px rgba(35, 10, 95, 0.06);
+            --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* 🌟 ANIMASI DASAR: Durasi transisi warna saat switch theme */
+            --theme-transition: background 0.5s ease-in-out, color 0.5s ease-in-out, border-color 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+        }
+
+        [data-theme="dark"] {
+            /* DARK MODE */
+            --bg-body: linear-gradient(180deg, #0F0826 0%, #1A0B36 100%);
+            --bg-header: rgba(15, 8, 38, 0.9);
+            --bg-card-white: #25164E;
+            --text-main: #FFFFFF;
+            --text-muted: #D1C4E9;
+            --border-color: #4A328C;
+            --card-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* 🌟 PASANG ANIMASI FADE DI BODY DAN ELEMEN UTAMA */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: var(--bg-body); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+            min-height: 100vh; 
+            display: flex;
+            flex-direction: column;
+            transition: var(--theme-transition); 
+        }
+        h1, h2, h3, p, span { transition: var(--theme-transition); }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        header { 
+            background: var(--bg-header); 
+            backdrop-filter: blur(15px); 
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+            border-bottom: 2px solid var(--border-color); 
+            transition: var(--theme-transition);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        
+        .brand-container { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-img { height: 45px; width: auto; object-fit: contain; border-radius: 8px; border: 2px solid #FF3F80; }
+        .logo-text { font-size: 24px; font-weight: 700; background: linear-gradient(45deg, #FF3F80, #0066FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Fredoka', sans-serif; }
+        
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-links { list-style: none; display: flex; align-items: center; gap: 10px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 700; padding: 8px 16px; border-radius: 20px; transition: var(--transition); display: flex; align-items: center; gap: 6px; }
+        .nav-links a:hover, .nav-links a.active { background: var(--primary-gradient); color: white; }
+
+        /* Badge Notifikasi Keranjang */
+        .cart-badge { background: var(--accent-yellow); color: #1A0B36; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+        /* Theme Toggle Button & Animation */
+        .theme-toggle { 
+            background: var(--bg-card-white); 
+            border: 2px solid var(--border-color); 
+            color: var(--text-main); 
+            font-size: 20px; 
+            width: 45px; 
+            height: 45px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s, color 0.5s, border-color 0.5s; 
+        }
+        .theme-toggle:hover { transform: scale(1.1); background: var(--accent-yellow); color: #1A0B36; }
+        
+        /* 🌟 EFEK BERPUTAR SAAT AKTIF/DIKLIK */
+        .theme-toggle.spin-active {
+            transform: scale(1.1) rotate(360deg);
+        }
+
+        /* Hero Section */
+        .hero-section { display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 0; flex: 1; }
+        .hero-content { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            animation: fadeInUp 0.6s ease; 
+        }
+        
+        .hero-badge { 
+            display: inline-block; 
+            background: var(--bg-card-white); 
+            border: 2px solid var(--border-color); 
+            padding: 6px 16px; 
+            border-radius: 30px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            color: #FF3F80; 
+            margin-bottom: 20px; 
+            box-shadow: var(--card-shadow); 
+            transition: var(--theme-transition);
+        }
+        .hero-title { font-size: 55px; line-height: 1.1; margin-bottom: 20px; font-weight: 700; }
+        .hero-title span { background: linear-gradient(45deg, #FF3F80, #0066FF); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { color: var(--text-muted); font-size: 18px; margin-bottom: 40px; font-weight: 500; padding: 0 10px; }
+        
+        .btn-cta { display: inline-block; background: linear-gradient(45deg, #FF3F80 0%, #FFDE00 100%); color: #1A0B36; padding: 16px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 18px; transition: var(--transition); box-shadow: 0 10px 25px rgba(255, 63, 128, 0.3); }
+        .btn-cta:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 15px 30px rgba(255, 63, 128, 0.4); }
+
+        /* Footer */
+        footer { 
+            background: var(--bg-card-white); 
+            text-align: center; 
+            padding: 20px 0; 
+            border-top: 2px solid var(--border-color); 
+            font-size: 14px; 
+            font-weight: 500; 
+            color: var(--text-muted); 
+            transition: var(--theme-transition);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsivitas Mobile (Media Queries) */
+        @media (max-width: 768px) {
+            .logo-text { font-size: 20px; }
+            .hero-title { font-size: 36px; }
+            .hero-subtitle { font-size: 15px; margin-bottom: 30px; }
+            .btn-cta { padding: 14px 32px; font-size: 16px; }
+            nav { padding: 10px 0; }
+            .nav-links a { padding: 6px 12px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="brand-container">
+                    <img src="logoami-removebg-preview.png" alt="Logo SMK AMI Deltamas" class="logo-img">
+                    <span class="logo-text">🥤 ShakeCraze</span>
+                </a>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li>
+                            <a href="menu.html" id="menuBtnLink">
+                                Menu<span id="nav-cart-count" class="cart-badge" style="display: none;">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">✨ Projek Spesial SMK AMI Deltamas</div>
+                <h1 class="hero-title">Rasakan Sensasi <span>Ledakan Rasa</span> Milkshake Kekinian!</h1>
+                <p class="hero-subtitle">Nikmati racikan penuh rasa manis yang pas, topping melimpah ruah, dan sensasi dingin menyegarkan yang bikin harimu makin ceria.</p>
+                <a href="menu.html" class="btn-cta">Pesan Menu Populer ➔</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 ShakeCraze SMK AMI Deltamas. Made with 🥤 & 💻 by Students.</p>
+        </div>
+    </footer>
+
+    <script>
+        function applyTheme() {
+            const currentTheme = localStorage.getItem("theme") || "light";
+            document.documentElement.setAttribute("data-theme", currentTheme);
+            document.getElementById("themeBtn").innerText = currentTheme === "dark" ? "🌙" : "☀️";
+        }
+
+        function toggleTheme() {
+            const themeBtn = document.getElementById("themeBtn");
+            
+            // 1. Tambahkan class animasi berputar pada tombol
+            themeBtn.classList.add("spin-active");
+            
+            let theme = document.documentElement.getAttribute("data-theme");
+            let newTheme = theme === "dark" ? "light" : "dark";
+            localStorage.setItem("theme", newTheme);
+            
+            // 2. Beri jeda sedikit agar perubahan ikon pas di tengah putaran animasi
+            setTimeout(() => {
+                applyTheme();
+            }, 150);
+
+            // 3. Hapus class setelah animasi selesai (400ms) agar bisa dipicu kembali nanti
+            setTimeout(() => {
+                themeBtn.classList.remove("spin-active");
+            }, 400);
+        }
+
+        function updateNavCartBadge() {
+            const savedCart = localStorage.getItem("cartData");
+            const badge = document.getElementById("nav-cart-count");
+            
+            if (savedCart) {
+                const menuData = JSON.parse(savedCart);
+                let totalQty = 0;
+                
+                for (let key in menuData) {
+                    if (menuData[key].qty > 0) {
+                        totalQty += menuData[key].qty;
+                    }
+                }
+                
+                if (totalQty > 0) {
+                    badge.innerText = totalQty;
+                    badge.style.display = "inline-block";
+                } else {
+                    badge.style.display = "none";
+                }
+            } else {
+                badge.style.display = "none";
+            }
+        }
+
+        window.onload = function() {
+            applyTheme();
+            updateNavCartBadge();
+        };
+    </script>
+</body>
+</html>
